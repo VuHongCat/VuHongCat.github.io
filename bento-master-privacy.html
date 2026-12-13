@@ -4,139 +4,293 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Bento Master | CDĐ Studio</title>
+  <meta name="description" content="Official Privacy Policy for Bento Master (com.cddstudio.bentomaster) developed by CDĐ Studio." />
+  <link rel="icon" type="image/svg+xml" href="./img/app-icon.svg" />
   <style>
     :root {
-      --bg: #fdf8f0;
-      --card: #ffffff;
-      --border: #e5d4be;
-      --primary: #8c3f1b;
-      --accent: #c85a32;
-      --text: #2b1d14;
-      --muted: #5c4a3e;
+      --bg: #fdf6ea;
+      --surface: #fffdf9;
+      --surface-soft: #f7ecd9;
+      --wood: #6b4226;
+      --ink: #2c1e16;
+      --muted: #6e5a4d;
+      --accent: #d95d4c;
+      --accent-dark: #b94637;
+      --border: #e8d8c0;
+      --shadow: 0 10px 28px rgba(90, 52, 26, 0.08);
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px 48px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--ink);
+      line-height: 1.7;
     }
-    .container {
-      max-width: 780px;
+
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Matching Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
       margin: 0 auto;
-      background: var(--card);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--wood);
+    }
+    .brand:hover { text-decoration: none; opacity: 0.9; }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(107, 66, 38, 0.22);
+      display: block;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--wood);
+    }
+    .nav a:hover {
+      background: var(--surface-soft);
+      text-decoration: none;
+    }
+    .nav a.active {
+      background: var(--wood);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+    .policy-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 28px;
-      box-shadow: 0 6px 24px rgba(80, 40, 15, 0.06);
+      border-radius: 22px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+    }
+    .policy-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .policy-header img {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: 1.75rem;
-      color: var(--primary);
+      margin: 0 0 4px;
+      font-size: 1.85rem;
+      color: var(--wood);
+      line-height: 1.2;
     }
     .meta {
-      margin: 0 0 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
+      margin: 0;
       color: var(--muted);
+      font-size: 0.92rem;
     }
     h2 {
-      margin: 26px 0 8px;
-      font-size: 1.15rem;
-      color: var(--accent);
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      color: var(--wood);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
     }
-    p, li {
-      font-size: 0.98rem;
-      margin: 8px 0;
+    p { margin: 0 0 12px; color: var(--ink); }
+    ul { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .summary-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 18px 0 24px;
+      font-size: 0.94rem;
     }
-    ul {
-      padding-left: 20px;
-      margin: 8px 0;
+    .summary-box strong { color: var(--wood); }
+    .contact-box {
+      background: #fdf2ec;
+      border: 1px solid #efc9bc;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-top: 16px;
     }
-    a {
-      color: var(--primary);
-      text-decoration: underline;
-    }
+
     footer {
-      margin-top: 32px;
-      padding-top: 16px;
       border-top: 1px solid var(--border);
+      background: rgba(255, 253, 249, 0.75);
+      padding: 22px 20px;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 0.88rem;
       color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--wood);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .policy-card { padding: 24px 20px; }
+      h1 { font-size: 1.5rem; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <h1>Privacy Policy — Bento Master</h1>
-    <div class="meta">
-      <strong>Effective Date:</strong> December 13, 2026<br />
-      <strong>Developer:</strong> CDĐ Studio (Vũ Hồng Cát)<br />
-      <strong>Contact Email:</strong> <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a><br />
-      <strong>Website:</strong> <a href="https://vuhongcat.github.io/">https://vuhongcat.github.io/</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="./img/app-icon.svg" alt="CDĐ Studio — Bento Master icon" width="36" height="36" />
+        <span>CDĐ Studio</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="./">&larr; Home</a>
+        <a href="./bento-master-privacy.html" class="active">Privacy Policy</a>
+        <a href="mailto:catbao54@gmail.com">Contact Support</a>
+      </nav>
     </div>
+  </header>
 
-    <p>
-      CDĐ Studio ("we", "our", or "us") built <strong>Bento Master</strong> as a free-to-play Android puzzle game supported by optional advertising and in-app purchases. This Privacy Policy explains what information is collected, how it is processed, and your privacy choices when you use Bento Master ("the App").
-    </p>
+  <main class="container">
+    <article class="policy-card">
+      <div class="policy-header">
+        <img src="./img/app-icon.svg" alt="Bento Master App Icon" width="58" height="58" />
+        <div>
+          <h1>Privacy Policy &mdash; Bento Master</h1>
+          <p class="meta"><strong>Effective Date:</strong> December 13, 2026 &bull; <strong>Developer:</strong> CDĐ Studio (Vũ Hồng Cát) &bull; <strong>Package:</strong> <code>com.cddstudio.bentomaster</code></p>
+        </div>
+      </div>
 
-    <h2>1. No Account Required &amp; Local Game Data</h2>
-    <p>
-      Bento Master does not require account registration or login. We do not directly collect your name, home address, phone number, photos, or precise GPS location. Your game progress (completed levels, stars, coins, hint balance, unlocked Bento boxes, My Bento decorations, and audio/haptics preferences) is stored locally in encrypted form on your device.
-    </p>
+      <div class="summary-box">
+        <strong>Quick Summary:</strong> Bento Master does not require account registration and does not collect your name, email address, phone number, photos, or precise GPS location. Game progress is stored locally on your device. Advertising is provided through Google AdMob with Google User Messaging Platform (UMP) consent controls.
+      </div>
 
-    <h2>2. Third-Party Services &amp; Data Processing</h2>
-    <p>
-      To provide free gameplay and optional purchases, the App integrates trusted Google services that may automatically collect technical and device information under their own privacy policies:
-    </p>
-    <ul>
-      <li>
-        <strong>Google AdMob &amp; Google User Messaging Platform (UMP):</strong> Serves optional rewarded video ads and limited interstitial ads, and manages ad consent where required (such as EEA, UK, and applicable US regions). Google may collect your Android Advertising ID, approximate IP-based location, device model and OS information, ad interaction data, and crash/performance diagnostics.<br />
-        Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a><br />
-        How Google uses data from partner apps: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>
-      </li>
-      <li>
-        <strong>Google Play Billing (In-App Purchases):</strong> Processes optional purchases (such as Remove Ads, Starter Bundle, and Hint Packs) and restores previous purchases securely through Google Play. Payment credentials are handled exclusively by Google Play; we never access or store your card or billing details.<br />
-        Google Play Terms: <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener noreferrer">https://play.google.com/about/play-terms/</a>
-      </li>
-    </ul>
+      <h2>1. Introduction</h2>
+      <p>
+        This Privacy Policy explains how <strong>CDĐ Studio</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) handles information when you play <strong>Bento Master</strong> (Android package <code>com.cddstudio.bentomaster</code>). We are committed to protecting your privacy and complying with Google Play Developer Policies and applicable privacy regulations.
+      </p>
 
-    <h2>3. Children's Privacy</h2>
-    <p>
-      Bento Master is intended for a general audience aged 13 and older and does not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided personal data through third-party services in the App, please contact us at <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a> so we can assist promptly.
-    </p>
+      <h2>2. Information We Do Not Collect Directly</h2>
+      <p>
+        Bento Master is a single-player, offline-capable puzzle game. We do <strong>not</strong> operate user accounts, login systems, social chat, or backend player-profile databases. We do not directly collect or store:
+      </p>
+      <ul>
+        <li>Your real name, email address, phone number, or physical address</li>
+        <li>Contacts, photos, camera, microphone, or precise GPS location</li>
+        <li>Payment card details (any optional future in-app purchases are processed exclusively by Google Play Billing)</li>
+      </ul>
 
-    <h2>4. Data Retention, Deletion &amp; Your Choices</h2>
-    <ul>
-      <li><strong>Delete Local Save Data:</strong> Uninstall Bento Master or clear the App's storage in your Android device Settings at any time to permanently erase all locally saved game progress.</li>
-      <li><strong>Manage Ad Consent &amp; Personalization:</strong> Where applicable (e.g., EEA/UK), you can review or update your ad consent anytime inside the App via <em>Settings &rarr; Privacy Policy</em>. You can also reset or opt out of your Advertising ID anytime in Android <em>Settings &rarr; Google &rarr; Ads</em>.</li>
-      <li><strong>Privacy Requests:</strong> Because we do not operate external user-account servers, no personal account profile is stored on our servers. For any privacy questions or requests, email <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a>.</li>
-    </ul>
+      <h2>3. Local Game Progress &amp; Storage</h2>
+      <p>
+        Your puzzle progress, star ratings, earned coins, unlocked bento box themes, My Bento decorations, and audio preferences are saved locally in an encrypted file on your device. Uninstalling the app or clearing app storage deletes this local save data permanently.
+      </p>
 
-    <h2>5. Data Security</h2>
-    <p>
-      All network communications with third-party Google services (AdMob, UMP, and Google Play Billing) are encrypted in transit using HTTPS/TLS, and local game save data is encrypted on your device.
-    </p>
+      <h2>4. Third-Party Advertising &amp; Consent (Google AdMob &amp; UMP)</h2>
+      <p>
+        To keep Bento Master free to play, the app uses <strong>Google Mobile Ads SDK (Google AdMob)</strong> to display banner, interstitial, and optional rewarded video ads, together with <strong>Google User Messaging Platform (UMP)</strong> to manage privacy consent where required (such as the EEA, UK, and Switzerland).
+      </p>
+      <p>Google AdMob may automatically collect and process certain device and diagnostic data in accordance with Google&rsquo;s privacy policies, including:</p>
+      <ul>
+        <li>Device identifiers such as the Android Advertising ID (AAID)</li>
+        <li>Approximate location derived from IP address (for regional ad delivery and fraud prevention)</li>
+        <li>App interactions related to ad impressions, ad views, and ad performance</li>
+        <li>Crash logs and technical diagnostics (OS version, device model, app version)</li>
+      </ul>
+      <p>
+        All data transmitted by Google Mobile Ads SDK is encrypted in transit (HTTPS/TLS). You can learn more about how Google handles advertising data here:
+      </p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a></li>
+      </ul>
 
-    <h2>6. Changes to This Privacy Policy</h2>
-    <p>
-      We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any updates will be posted on this page with a revised Effective Date.
-    </p>
+      <h2>5. Children&rsquo;s Privacy</h2>
+      <p>
+        Bento Master is intended for a general audience aged <strong>13 and older</strong> and is not directed to children under 13 (or the minimum digital consent age in your jurisdiction). We do not knowingly collect personal information from children. If you are a parent or guardian and believe a child has contacted us with personal information, please email us so we can promptly delete it.
+      </p>
 
-    <h2>7. Contact Us</h2>
-    <p>
-      If you have any questions or concerns about this Privacy Policy, please contact:<br />
-      <strong>CDĐ Studio</strong><br />
-      Email: <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a>
-    </p>
+      <h2>6. Your Privacy Choices &amp; Data Deletion</h2>
+      <ul>
+        <li><strong>Reset or opt out of personalized ads:</strong> Open your Android device <em>Settings &rarr; Google &rarr; Ads</em> to reset or delete your Advertising ID.</li>
+        <li><strong>Consent settings (EEA/UK/CH):</strong> Where applicable, you may review or update ad consent choices through the UMP consent prompt.</li>
+        <li><strong>Delete local game data:</strong> Uninstall Bento Master or clear its app storage in Android Settings. Because we do not maintain personal accounts on remote servers, removing the app removes all local progress data.</li>
+      </ul>
 
-    <footer>
-      &copy; 2026 CDĐ Studio. All rights reserved.
-    </footer>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time if we add new features or to stay aligned with platform requirements. The updated version will always be published at this URL with a revised Effective Date.
+      </p>
+
+      <h2>8. Contact Us</h2>
+      <div class="contact-box">
+        <p style="margin-bottom: 6px;">If you have any questions about this Privacy Policy or Bento Master, please contact us:</p>
+        <p style="margin-bottom: 4px;"><strong>Developer:</strong> CDĐ Studio (Vũ Hồng Cát)</p>
+        <p style="margin-bottom: 4px;"><strong>Location:</strong> Hanoi, Vietnam</p>
+        <p style="margin-bottom: 4px;"><strong>Email:</strong> <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a></p>
+        <p style="margin-bottom: 0;"><strong>Official Website:</strong> <a href="https://vuhongcat.github.io/">https://vuhongcat.github.io/</a></p>
+      </div>
+    </article>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 CDĐ Studio. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="./">&larr; Back to CDĐ Studio Home</a>
+        <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
