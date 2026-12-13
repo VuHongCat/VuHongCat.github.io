@@ -3,42 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CDĐ Studio — Bento Master | Official Website</title>
-  <meta name="description" content="Official website of CDĐ Studio, creator of Bento Master — a cozy hand-drawn Japanese puzzle game for Android." />
+  <title>CDĐ Studio — Bento Master | Official Developer Website</title>
+  <meta name="description" content="Official website of CDĐ Studio, indie mobile puzzle game developer in Hanoi, Vietnam. Discover Bento Master, a cozy Japanese bento box packing puzzle game for Android." />
+  <meta property="og:title" content="Bento Master — Cozy Japanese Bento Puzzle by CDĐ Studio" />
+  <meta property="og:description" content="Pack sushi, tamago, and onigiri neatly into handcrafted wooden bento boxes across 35 relaxing levels and decorate your own My Bento box." />
+  <meta property="og:image" content="https://vuhongcat.github.io/img/feature-graphic.svg" />
+  <meta property="og:url" content="https://vuhongcat.github.io/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./img/app-icon.svg" />
   <style>
     :root {
-      --bg: #fdf8f0;
-      --bg-warm: #f6ead8;
-      --card: #ffffff;
-      --border: #e5d4be;
-      --primary: #8c3f1b;
-      --accent: #e06d53;
-      --accent-hover: #c9583f;
-      --text: #2b1d14;
-      --muted: #5c4a3e;
-      --pill-bg: #fff3e0;
+      --bg: #fdf6ea;
+      --surface: #fffdf9;
+      --surface-soft: #f7ecd9;
+      --wood: #6b4226;
+      --wood-soft: #8d5b38;
+      --ink: #2c1e16;
+      --muted: #6e5a4d;
+      --accent: #d95d4c;
+      --accent-dark: #b94637;
+      --sakura: #f6d4d2;
+      --border: #e8d8c0;
+      --shadow: 0 12px 32px rgba(90, 52, 26, 0.10);
+      --shadow-sm: 0 4px 14px rgba(90, 52, 26, 0.08);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
+      background: radial-gradient(circle at top right, #fdece4 0%, var(--bg) 42%, #faf0de 100%);
+      color: var(--ink);
+      line-height: 1.6;
     }
+
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Topbar */
     .topbar {
-      background: rgba(255, 255, 255, 0.9);
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 920px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -46,181 +61,291 @@
       flex-wrap: wrap;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--wood);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; opacity: 0.9; }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(107, 66, 38, 0.22);
+      display: block;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--wood);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover {
+      background: var(--surface-soft);
+      text-decoration: none;
+    }
+    .nav a.active {
+      background: var(--wood);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+    .hero-banner {
+      width: 100%;
+      aspect-ratio: 1024 / 500;
+      background: #f3e2c7;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-body {
+      padding: 28px 32px 32px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .app-icon-lg {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: block;
+      flex-shrink: 0;
+    }
+    .badge-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.2px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #e06d53, #8c3f1b);
-      color: #fffaf0;
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #fce8e6;
+      color: var(--accent-dark);
+      border: 1px solid #f4c6c0;
+    }
+    .studio-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.15;
+      color: var(--wood);
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 0 0 18px;
+      font-size: 1.03rem;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--wood);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
-      font-weight: 800;
-      box-shadow: 0 2px 6px rgba(140, 63, 27, 0.25);
-    }
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    nav a:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-    main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 36px 20px 56px;
-    }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 32px;
-      box-shadow: 0 10px 30px rgba(80, 40, 15, 0.07);
-      margin-bottom: 24px;
-    }
-    .eyebrow {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 2.1rem;
-      line-height: 1.2;
-      color: var(--primary);
-    }
-    .lead {
-      margin: 0 0 22px;
-      font-size: 1.06rem;
-      color: var(--muted);
-      max-width: 720px;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-    .chip {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
+      gap: 8px;
+      padding: 11px 20px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.96rem;
-      text-decoration: none;
-      transition: background 0.15s ease, transform 0.15s ease;
+      font-size: 0.94rem;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
     .btn-primary {
       background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(224, 109, 83, 0.28);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(217, 93, 76, 0.28);
     }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { background: var(--accent-dark); }
     .btn-secondary {
-      background: var(--bg);
-      color: var(--primary);
+      background: var(--surface-soft);
+      color: var(--wood);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover {
-      background: var(--pill-bg);
+    .btn-secondary:hover { background: #efdfc4; }
+
+    /* Sections */
+    .section {
+      margin-bottom: 40px;
     }
-    .grid {
+    .section-header {
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      color: var(--wood);
+      letter-spacing: -0.01em;
+    }
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Screenshot Gallery */
+    .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px 10px 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      margin: 0;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .shot-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f4e6cf;
+      aspect-ratio: 9 / 16;
+    }
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-card figcaption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--wood);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 24px;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(80, 40, 15, 0.04);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
     }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 1.12rem;
-      color: var(--primary);
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      color: var(--wood);
     }
-    .card p, .card li {
-      margin: 6px 0;
-      font-size: 0.95rem;
+    .card p {
+      margin: 0;
+      font-size: 0.93rem;
       color: var(--muted);
     }
-    .card ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
+
+    /* Developer & Support Box */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
     }
-    .card a {
-      color: var(--primary);
-      font-weight: 600;
+    .info-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
     }
-    .info-row {
+    .info-list li {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 0;
+      padding-bottom: 8px;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
+      flex-wrap: wrap;
     }
-    .info-row:last-child {
-      border-bottom: none;
-    }
-    .info-label {
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .info-value {
-      color: var(--text);
-      text-align: right;
-    }
+    .info-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .info-label { color: var(--muted); font-weight: 600; }
+    .info-val { color: var(--ink); font-weight: 700; }
+
+    /* Footer */
     footer {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px;
       border-top: 1px solid var(--border);
+      background: rgba(255, 253, 249, 0.75);
+      padding: 22px 20px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -229,19 +354,25 @@
       font-size: 0.88rem;
       color: var(--muted);
     }
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--wood);
       font-weight: 600;
     }
-    footer a:hover {
-      text-decoration: underline;
+
+    @media (max-width: 960px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .features-grid { grid-template-columns: 1fr; }
+      .studio-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
-      .hero { padding: 26px 20px; }
-      h1 { font-size: 1.65rem; }
-      .info-row { flex-direction: column; gap: 2px; }
-      .info-value { text-align: left; }
+    @media (max-width: 640px) {
+      .hero-body { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
+      .app-icon-lg { width: 76px; height: 76px; border-radius: 18px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
   </style>
 </head>
@@ -249,84 +380,140 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./">
-        <span class="brand-badge">CĐ</span>
+        <img src="./img/app-icon.svg" alt="CDĐ Studio — Bento Master icon" width="36" height="36" />
         <span>CDĐ Studio</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="#games">Games</a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="./" class="active">Home</a>
         <a href="./bento-master-privacy.html">Privacy Policy</a>
-        <a href="#contact">Support</a>
+        <a href="mailto:catbao54@gmail.com">Contact Support</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="games">
-      <span class="eyebrow">Android Puzzle Game • CDĐ Studio</span>
-      <h1>Bento Master</h1>
-      <p class="lead">
-        A warm, relaxing hand-drawn Japanese puzzle game where you arrange delicious ingredients — salmon nigiri, golden tamagoyaki, crisp cucumber, edamame, and rice — into handcrafted wooden, sakura, bamboo, and lacquer Bento boxes.
-      </p>
-      <div class="chips">
-        <span class="chip">35 Handcrafted Levels</span>
-        <span class="chip">My Bento Studio (20 Stickers)</span>
-        <span class="chip">6 Collectible Box Themes</span>
-        <span class="chip">Play Offline Anytime</span>
+  <main class="container">
+    <section class="hero-card" aria-label="Bento Master Showcase">
+      <div class="hero-banner">
+        <img src="./img/feature-graphic.svg" alt="Bento Master — Cozy Japanese Bento Box Puzzle by CDĐ Studio" width="1024" height="500" />
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="./bento-master-privacy.html">Read Privacy Policy</a>
-        <a class="btn btn-secondary" href="mailto:catbao54@gmail.com?subject=Bento%20Master%20Support">Contact Support</a>
+      <div class="hero-body">
+        <img class="app-icon-lg" src="./img/app-icon.svg" alt="Bento Master App Icon" width="96" height="96" />
+        <div>
+          <div class="badge-row">
+            <span class="status-badge">Coming Soon on Google Play</span>
+            <span class="studio-tag">Developed by CDĐ Studio • Android</span>
+          </div>
+          <h1>Bento Master</h1>
+          <p class="hero-desc">
+            A cozy Japanese bento box packing puzzle. Fit handcrafted sushi, tamago, salmon, and onigiri cleanly into warm wooden bento boxes, earn 3-star ratings across 35 levels, and decorate your very own centerpiece My Bento box.
+          </p>
+          <div class="chip-list">
+            <span class="chip">35 Handcrafted Levels</span>
+            <span class="chip">My Bento Decorate Studio</span>
+            <span class="chip">Play Offline Anywhere</span>
+            <span class="chip">5 Wooden Box Themes</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#screenshots">View Screenshots</a>
+            <a class="btn btn-secondary" href="mailto:catbao54@gmail.com">Contact Support</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="grid">
-      <section class="card">
-        <h2>About Bento Master</h2>
-        <ul>
-          <li><strong>5 Charming Chapters:</strong> Smoothly progressive 2D packing puzzles with 1–3 star mastery ratings.</li>
-          <li><strong>My Bento Studio:</strong> Customize your personal Bento showcase on the Home screen with kawaii food &amp; decor stickers.</li>
-          <li><strong>Cozy &amp; Fair Experience:</strong> Soothing audio, Calm (Reduced Motion) accessibility option, encrypted local save, and smart hints.</li>
-        </ul>
-      </section>
+    <section class="section" id="screenshots" aria-label="Gameplay Screenshots">
+      <div class="section-header">
+        <h2>Inside Bento Master</h2>
+        <p>Warm hand-illustrated Japanese food art, tactile drag-and-rotate puzzles, and custom bento decorating.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="./img/screen-1-home.svg" alt="Bento Master Home Screen with custom My Bento showcase" width="480" height="853" loading="lazy" />
+          </div>
+          <figcaption>My Bento Home</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="./img/screen-2-gameplay.svg" alt="Bento Master puzzle gameplay placing sushi pieces into a Sakura box" width="480" height="853" loading="lazy" />
+          </div>
+          <figcaption>Cozy Packing Puzzles</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="./img/screen-3-studio.svg" alt="My Bento Decorate Studio with food and garnish stickers" width="480" height="853" loading="lazy" />
+          </div>
+          <figcaption>Decorate Studio</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="./img/screen-4-chapters.svg" alt="Chapter progression map with Hinoki levels and 3-star ratings" width="480" height="853" loading="lazy" />
+          </div>
+          <figcaption>5 Craft Chapters</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="./img/screen-5-win.svg" alt="Level Clear celebration screen with finished bento box and stars" width="480" height="853" loading="lazy" />
+          </div>
+          <figcaption>Level Clear Rewards</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section class="card" id="contact">
-        <h2>Developer &amp; Support</h2>
-        <div class="info-row">
-          <span class="info-label">Developer</span>
-          <span class="info-value">CDĐ Studio (Vũ Hồng Cát)</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Platform</span>
-          <span class="info-value">Android (Google Play)</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Support Email</span>
-          <span class="info-value"><a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a></span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Location</span>
-          <span class="info-value">Hanoi, Vietnam</span>
-        </div>
-      </section>
+    <section class="section" aria-label="Key Features">
+      <div class="section-header">
+        <h2>Why Players Love Bento Master</h2>
+        <p>Designed for calm, focused sessions with crisp visuals and zero clutter.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card">
+          <h3>Thoughtful Polyomino Puzzles</h3>
+          <p>Rotate and place every dish so it fits snugly with zero gaps. Every single level from 1 to 35 is solver-verified for fair, satisfying logic.</p>
+        </article>
+        <article class="card">
+          <h3>My Bento Decorate Studio</h3>
+          <p>Unlock kawaii sushi, tempura, flowers, and handcrafted Hinoki, Bamboo, Lacquer, Sakura, and Ceramic boxes to customize your Home centerpiece.</p>
+        </article>
+        <article class="card">
+          <h3>Offline-First &amp; Privacy Respecting</h3>
+          <p>All 35 levels run smoothly offline with local encrypted save progress, optional rewarded hints, and transparent privacy controls in Settings.</p>
+        </article>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>Policies &amp; Transparency</h2>
-        <p>We are committed to player privacy, transparent data handling, and Google Play policy compliance.</p>
-        <ul>
-          <li><a href="./bento-master-privacy.html">Bento Master — Privacy Policy</a></li>
-          <li>Encrypted local save data &amp; no account required</li>
-          <li>Google AdMob &amp; UMP ad consent compliant</li>
-        </ul>
-      </section>
-    </div>
+    <section class="section" aria-label="Developer Information and Support">
+      <div class="studio-grid">
+        <div class="card">
+          <h3>About CDĐ Studio</h3>
+          <p>
+            CDĐ Studio is an independent mobile game studio based in Hanoi, Vietnam, focused on crafting warm, relaxing puzzle experiences with handcrafted illustration and smooth performance across Android devices.
+          </p>
+          <p style="margin-top: 12px;">
+            Need help with Bento Master, want to report a bug, or have a privacy inquiry? Email us directly and we will respond within 48 hours.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Developer &amp; App Details</h3>
+          <ul class="info-list">
+            <li><span class="info-label">Developer</span><span class="info-val">CDĐ Studio (Vũ Hồng Cát)</span></li>
+            <li><span class="info-label">Location</span><span class="info-val">Hanoi, Vietnam</span></li>
+            <li><span class="info-label">Support Email</span><span class="info-val"><a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a></span></li>
+            <li><span class="info-label">Android Package</span><span class="info-val">com.cddstudio.bentomaster</span></li>
+            <li><span class="info-label">Privacy Policy</span><span class="info-val"><a href="./bento-master-privacy.html">Read Policy &rarr;</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span>&copy; 2026 CDĐ Studio. All rights reserved.</span>
-    <span>
-      <a href="./bento-master-privacy.html">Privacy Policy</a> &middot;
-      <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a>
-    </span>
+    <div class="footer-inner">
+      <span>&copy; 2026 CDĐ Studio. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="./bento-master-privacy.html">Privacy Policy</a>
+        <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
