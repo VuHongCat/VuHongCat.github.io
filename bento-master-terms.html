@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Bento Master | CDĐ Studio</title>
+  <meta name="description" content="Official Terms of Service for Bento Master (com.cddstudio.bentomaster) developed by CDĐ Studio." />
+  <link rel="icon" type="image/svg+xml" href="./img/app-icon.svg" />
+  <style>
+    :root {
+      --bg: #fdf6ea;
+      --surface: #fffdf9;
+      --surface-soft: #f7ecd9;
+      --wood: #6b4226;
+      --ink: #2c1e16;
+      --muted: #6e5a4d;
+      --accent: #d95d4c;
+      --accent-dark: #b94637;
+      --border: #e8d8c0;
+      --shadow: 0 10px 28px rgba(90, 52, 26, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--wood);
+    }
+    .brand:hover { text-decoration: none; opacity: 0.9; }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(107, 66, 38, 0.22);
+      display: block;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--wood);
+    }
+    .nav a:hover {
+      background: var(--surface-soft);
+      text-decoration: none;
+    }
+    .nav a.active {
+      background: var(--wood);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow);
+    }
+    .policy-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .policy-header img {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.85rem;
+      color: var(--wood);
+      line-height: 1.2;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      color: var(--wood);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    p { margin: 0 0 12px; color: var(--ink); }
+    ul { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .summary-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 18px 0 24px;
+      font-size: 0.94rem;
+    }
+    .summary-box strong { color: var(--wood); }
+    .contact-box {
+      background: #fdf2ec;
+      border: 1px solid #efc9bc;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-top: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 253, 249, 0.75);
+      padding: 22px 20px;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--wood);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .policy-card { padding: 24px 20px; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="./img/app-icon.svg" alt="CDĐ Studio — Bento Master icon" width="36" height="36" />
+        <span>CDĐ Studio</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="./">&larr; Home</a>
+        <a href="./bento-master-privacy.html">Privacy Policy</a>
+        <a href="./bento-master-terms.html" class="active">Terms of Service</a>
+        <a href="mailto:catbao54@gmail.com">Contact Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="policy-card">
+      <div class="policy-header">
+        <img src="./img/app-icon.svg" alt="Bento Master App Icon" width="58" height="58" />
+        <div>
+          <h1>Terms of Service &mdash; Bento Master</h1>
+          <p class="meta"><strong>Effective Date:</strong> December 15, 2026 &bull; <strong>Developer:</strong> CDĐ Studio (Vũ Hồng Cát) &bull; <strong>Package:</strong> <code>com.cddstudio.bentomaster</code></p>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <strong>Overview:</strong> By downloading or playing <strong>Bento Master</strong>, you agree to these Terms of Service and our <a href="./bento-master-privacy.html">Privacy Policy</a>. Bento Master is a free-to-play puzzle game supported by optional in-app purchases and advertising.
+      </div>
+
+      <h2>1. Acceptance of Terms &amp; Eligibility</h2>
+      <p>
+        These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the mobile game <strong>Bento Master</strong> (Android package <code>com.cddstudio.bentomaster</code>), developed and operated by <strong>CDĐ Studio (Vũ Hồng Cát)</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). By installing or using the app, you agree to be bound by these Terms.
+      </p>
+      <p>
+        Bento Master is intended for users aged <strong>13 and older</strong>. If you are under the age of legal majority in your jurisdiction, you must have permission from a parent or legal guardian to use the app and to make any in-app purchases.
+      </p>
+
+      <h2>2. Limited License &amp; Intellectual Property</h2>
+      <p>
+        We grant you a personal, non-exclusive, non-transferable, revocable, limited license to download and play Bento Master for your own non-commercial entertainment on compatible Android devices.
+      </p>
+      <p>
+        All artwork, bento box designs, food illustrations, puzzle levels, audio, code, trademarks, and branding in Bento Master are owned by or licensed to CDĐ Studio and are protected by applicable intellectual property laws. You may not copy, modify, redistribute, sell, decompile, or reverse-engineer the app except where expressly permitted by applicable law.
+      </p>
+
+      <h2>3. Virtual Items &amp; In-App Purchases</h2>
+      <p>
+        Bento Master may offer optional in-app purchases (such as ad removal, coin/hint bundles, or cosmetic items) processed exclusively through <strong>Google Play Billing</strong>.
+      </p>
+      <ul>
+        <li>In-game coins, hints, unlocked boxes, and stickers are digital virtual items with no real-world cash value and cannot be exchanged, redeemed for money, or transferred outside the app.</li>
+        <li>All payment processing, billing, and refund requests are handled through your Google Play account in accordance with <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play&rsquo;s Refund Policies</a>.</li>
+        <li>Nothing in these Terms limits any mandatory statutory consumer rights you may have under applicable laws in your country or region (including the EEA and the UK).</li>
+      </ul>
+
+      <h2>4. Advertising</h2>
+      <p>
+        Bento Master displays third-party advertisements (including interstitial and optional rewarded video ads) served by Google AdMob. Purchasing an eligible ad-removal product removes interstitial ads while leaving optional rewarded video ads available at your choice. Advertising data and consent choices are governed by our <a href="./bento-master-privacy.html">Privacy Policy</a>.
+      </p>
+
+      <h2>5. Fair Play &amp; Acceptable Use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Tamper with save files, game memory, system clocks, or ad/purchase flows to bypass gameplay rules or monetization controls;</li>
+        <li>Use automated scripts, cheats, hacks, or modified builds of the app;</li>
+        <li>Interfere with or disrupt third-party services integrated with the app.</li>
+      </ul>
+
+      <h2>6. Local Save Data &amp; Updates</h2>
+      <p>
+        Bento Master stores your level progress, stars, coins, unlocked themes, and My Bento decorations locally in an encrypted file on your device. Because we do not operate cloud player accounts, uninstalling the app, resetting your device, or clearing app storage permanently deletes local progress (non-consumable Google Play purchases remain restorable via your Google Play account).
+      </p>
+      <p>
+        We may release updates, new levels, bug fixes, or balance adjustments from time to time to maintain compatibility and improve gameplay.
+      </p>
+
+      <h2>7. Disclaimer &amp; Limitation of Liability</h2>
+      <p>
+        Bento Master is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis. To the maximum extent permitted by applicable law, CDĐ Studio disclaims all implied warranties and is not liable for indirect, incidental, or consequential damages arising from your use of the app, including loss of local save data. These limitations do not exclude or restrict any liability that cannot legally be excluded under mandatory consumer protection laws.
+      </p>
+
+      <h2>8. Changes to These Terms</h2>
+      <p>
+        We may update these Terms from time to time to reflect app updates or legal requirements. The latest version will always be published at this URL with an updated Effective Date. Continued use of Bento Master after changes take effect constitutes acceptance of the revised Terms.
+      </p>
+
+      <h2>9. Contact &amp; Trader Information</h2>
+      <div class="contact-box">
+        <p style="margin-bottom: 6px;">For support, billing assistance, or legal notices regarding Bento Master, please contact:</p>
+        <p style="margin-bottom: 4px;"><strong>Developer / Trader:</strong> CDĐ Studio (Vũ Hồng Cát)</p>
+        <p style="margin-bottom: 4px;"><strong>Address:</strong> Đường 10, Quang Thiện - 08000, Việt Nam (VN)</p>
+        <p style="margin-bottom: 4px;"><strong>Support Email:</strong> <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a></p>
+        <p style="margin-bottom: 0;"><strong>Official Website:</strong> <a href="https://vuhongcat.github.io/">https://vuhongcat.github.io/</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 CDĐ Studio. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="./">&larr; CDĐ Studio Home</a>
+        <a href="./bento-master-privacy.html">Privacy Policy</a>
+        <a href="mailto:catbao54@gmail.com">catbao54@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
